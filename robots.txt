@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ikoma138gc-creator.github.io/sitemap.xml
