@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動画 | 天理教生駒大教会</title>
+<meta name="description" content="天理教生駒大教会のYouTubeチャンネルの最新動画をご覧いただけます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1a1a2e; --deep:#0f0f1a; --gold:#c9a84c; --gold-light:#e8d5a3; --mist:#f5f2ec; --paper:#faf8f3; --text:#2c2c3e; --sub:#6b6b7e; --border:#ddd8cc; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'Noto Serif JP','Hiragino Mincho ProN',serif; background:var(--paper); color:var(--text); overflow-x:hidden; }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 48px; background:rgba(15,15,26,0.93); backdrop-filter:blur(12px); border-bottom:0.5px solid rgba(201,168,76,0.2); }
+.nav-logo { text-decoration:none; }
+.nav-logo-main { font-family:'Shippori Mincho',serif; font-size:17px; font-weight:700; color:#fff; letter-spacing:0.08em; }
+.nav-logo-sub { font-size:10px; color:var(--gold-light); letter-spacing:0.15em; }
+.nav-back { font-size:12px; color:rgba(255,255,255,0.6); text-decoration:none; letter-spacing:0.1em; transition:color .2s; white-space:nowrap; }
+.nav-back:hover { color:var(--gold-light); }
+
+.hero { padding:140px 0 72px; background:var(--ink); position:relative; overflow:hidden; }
+.hero::before { content:'映'; font-family:'Shippori Mincho',serif; font-size:300px; font-weight:700; color:rgba(255,255,255,0.025); position:absolute; top:50%; right:40px; transform:translateY(-50%); pointer-events:none; line-height:1; }
+.hero-vline { position:absolute; left:44px; top:20%; bottom:20%; width:0.5px; background:linear-gradient(to bottom,transparent,var(--gold) 30%,var(--gold) 70%,transparent); opacity:0.45; }
+.hero-inner { max-width:1080px; margin:0 auto; padding:0 48px 0 100px; position:relative; z-index:2; }
+.eyebrow { font-size:11px; letter-spacing:0.3em; color:var(--gold); margin-bottom:20px; opacity:0; animation:fade-up .8s .3s forwards; }
+.hero-title { font-family:'Shippori Mincho',serif; font-size:clamp(32px,5vw,58px); font-weight:700; color:#fff; letter-spacing:0.06em; line-height:1.3; margin-bottom:20px; opacity:0; animation:fade-up .9s .5s forwards; }
+.hero-title span { color:var(--gold); }
+.hero-desc { font-size:15px; color:rgba(255,255,255,0.62); line-height:2.1; max-width:560px; opacity:0; animation:fade-up .9s .7s forwards; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; opacity:0; animation:fade-up .9s .9s forwards; }
+.btn { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.12em; padding:14px 30px; border-radius:2px; text-decoration:none; transition:background .2s,transform .2s; font-family:inherit; }
+.btn.gold { background:var(--gold); color:var(--ink); }
+.btn.gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+.btn.line { border:0.5px solid rgba(255,255,255,0.5); color:#fff; }
+.btn.line:hover { background:rgba(255,255,255,0.08); transform:translateY(-2px); }
+.btn.dark { background:var(--ink); color:#fff; }
+.btn.dark:hover { transform:translateY(-2px); }
+
+.main { max-width:1080px; margin:0 auto; padding:72px 48px 88px; }
+.sec-head { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
+.sec-line { width:40px; height:0.5px; background:var(--gold); }
+.sec-label { font-size:11px; letter-spacing:0.3em; color:var(--gold); }
+
+.feature { display:grid; grid-template-columns:1.6fr 1fr; gap:36px; align-items:center; margin-bottom:64px; }
+.feature-player { position:relative; aspect-ratio:16/9; background:#000; border-radius:4px; overflow:hidden; box-shadow:0 18px 40px rgba(15,15,26,0.18); }
+.feature-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.feature-badge { display:inline-block; font-size:10px; letter-spacing:0.2em; color:var(--gold); border:0.5px solid rgba(201,168,76,0.5); padding:3px 10px; border-radius:20px; margin-bottom:14px; }
+.feature-title { font-family:'Shippori Mincho',serif; font-size:24px; font-weight:700; color:var(--ink); line-height:1.6; margin-bottom:10px; }
+.feature-date { font-size:13px; color:var(--sub); margin-bottom:22px; }
+
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px 24px; }
+.card { display:block; width:100%; text-align:left; background:none; border:0; padding:0; cursor:pointer; font-family:inherit; color:inherit; }
+.thumb { position:relative; aspect-ratio:16/9; border-radius:4px; overflow:hidden; background:#ddd; }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+.thumb::after { content:''; position:absolute; inset:0; background:rgba(15,15,26,0.12); }
+.play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:54px; height:54px; border-radius:50%; background:rgba(15,15,26,0.72); border:0.5px solid var(--gold); z-index:2; display:flex; align-items:center; justify-content:center; transition:background .3s; }
+.play::before { content:''; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent var(--gold-light); margin-left:4px; }
+.card:hover .thumb img, .card:focus-visible .thumb img { transform:scale(1.05); }
+.card:hover .play { background:var(--gold); }
+.card:hover .play::before { border-left-color:var(--ink); }
+.card:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+.card-title { font-size:14px; font-weight:500; color:var(--ink); line-height:1.7; margin-top:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.card-date { font-size:12px; color:var(--sub); margin-top:4px; letter-spacing:0.05em; }
+
+.more { text-align:center; margin-top:56px; }
+.note { font-size:12px; color:var(--sub); margin-top:14px; line-height:1.8; }
+.status { text-align:center; color:var(--sub); font-size:14px; padding:40px 0; line-height:2; }
+.status a { color:var(--gold); }
+
+.modal { position:fixed; inset:0; z-index:200; background:rgba(10,10,18,0.92); display:none; align-items:center; justify-content:center; padding:24px; }
+.modal.open { display:flex; }
+.modal-box { width:min(1000px,100%); }
+.modal-player { position:relative; aspect-ratio:16/9; background:#000; }
+.modal-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.modal-title { color:#fff; font-size:15px; margin-top:14px; line-height:1.7; }
+.modal-x { position:absolute; top:18px; right:22px; background:none; border:0; color:#fff; font-size:30px; cursor:pointer; line-height:1; }
+
+footer { background:var(--deep); border-top:0.5px solid rgba(201,168,76,0.2); padding:44px 0 24px; }
+.ft-inner { max-width:1080px; margin:0 auto; padding:0 48px; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+.ft-logo { font-family:'Shippori Mincho',serif; font-size:18px; font-weight:700; color:#fff; letter-spacing:0.08em; margin-bottom:4px; }
+.ft-sub { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:0.15em; }
+.ft-info { font-size:12px; color:rgba(255,255,255,0.4); line-height:2; text-align:right; }
+.ft-info a { color:var(--gold); text-decoration:none; }
+.ft-copy { max-width:1080px; margin:20px auto 0; padding:16px 48px 0; border-top:0.5px solid rgba(255,255,255,0.08); font-size:11px; color:rgba(255,255,255,0.22); }
+
+@keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+@media (max-width:900px) {
+  .feature { grid-template-columns:1fr; gap:20px; }
+  .grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:768px) {
+  nav, .main, .ft-inner, .ft-copy { padding-left:16px; padding-right:16px; }
+  .hero-inner { padding:0 16px 0 40px; }
+  .hero::before { font-size:180px; right:0; }
+  .hero-vline { left:20px; }
+  .main { padding-top:48px; }
+  .ft-inner { flex-direction:column; }
+  .ft-info { text-align:left; }
+}
+@media (max-width:520px) {
+  .grid { grid-template-columns:1fr; }
+  .feature-title { font-size:19px; }
+  .nav-logo-sub { display:none; }
+  .btn { padding:12px 22px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-main">天理教 生駒大教会</div>
+    <div class="nav-logo-sub">TENRIKYO IKOMA GRAND CHURCH</div>
+  </a>
+  <a href="index.html" class="nav-back">← トップページへ</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-vline"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">VIDEO / 動画</p>
+    <h1 class="hero-title">映像で見る、<br><span>生駒大教会</span>。</h1>
+    <p class="hero-desc">生駒大教会のYouTubeチャンネルから、最新の動画をお届けします。行事や活動の様子を、どうぞご覧ください。</p>
+    <div class="hero-actions">
+      <a href="index.html" class="btn gold">← トップページへ戻る</a>
+      <a href="https://www.youtube.com/channel/UChAZzuEyA_AuVLSJZ-hvHpg" class="btn line" target="_blank" rel="noopener">YouTubeチャンネルを見る</a>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <div id="feature"></div>
+  <div class="sec-head" id="list-head" hidden><div class="sec-line"></div><span class="sec-label">LATEST / 最新の動画</span></div>
+  <div class="grid" id="grid"></div>
+  <p class="status" id="status">動画を読み込んでいます…</p>
+  <div class="more">
+    <a href="https://www.youtube.com/channel/UChAZzuEyA_AuVLSJZ-hvHpg?sub_confirmation=1" class="btn dark" target="_blank" rel="noopener">チャンネル登録はこちら</a>
+    <p class="note">この一覧は、YouTubeに新しい動画が公開されると自動で更新されます。</p>
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="動画の再生">
+  <button class="modal-x" id="modal-x" aria-label="閉じる">✕</button>
+  <div class="modal-box">
+    <div class="modal-player" id="modal-player"></div>
+    <p class="modal-title" id="modal-title"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-inner">
+    <div><div class="ft-logo">天理教 生駒大教会</div><div class="ft-sub">TENRIKYO IKOMA GRAND CHURCH</div></div>
+    <div class="ft-info">〒630-0251 奈良県生駒市谷田町820番地<br>TEL：<a href="tel:0743736031">0743-73-6031</a><br>近鉄生駒駅 北口より徒歩約7分</div>
+  </div>
+  <div class="ft-copy">&copy; 天理教生駒大教会 All rights reserved.</div>
+</footer>
+
+<script>
+(function () {
+  var CHANNEL = 'https://www.youtube.com/channel/UChAZzuEyA_AuVLSJZ-hvHpg';
+  var SHOW = 10;
+  var $ = function (id) { return document.getElementById(id); };
+  var videos = [];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function embed(id, autoplay) {
+    return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0' + (autoplay ? '&autoplay=1' : '') +
+      '" title="YouTube動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+  }
+
+  function render() {
+    if (!videos.length) throw new Error('empty');
+    var f = videos[0];
+    $('feature').innerHTML =
+      '<div class="sec-head"><div class="sec-line"></div><span class="sec-label">NEW / いちばん新しい動画</span></div>' +
+      '<div class="feature"><div class="feature-player">' + embed(f.id) + '</div>' +
+      '<div><span class="feature-badge">NEW</span><h2 class="feature-title">' + esc(f.title) + '</h2>' +
+      '<p class="feature-date">' + fmtDate(f.published) + ' 公開</p>' +
+      '<a class="btn dark" href="' + esc(f.url) + '" target="_blank" rel="noopener">YouTubeで見る</a></div></div>';
+
+    var rest = videos.slice(1, SHOW);
+    $('grid').innerHTML = rest.map(function (v, i) {
+      return '<button class="card" type="button" data-i="' + (i + 1) + '">' +
+        '<div class="thumb"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div>' +
+        '<p class="card-title">' + esc(v.title) + '</p><p class="card-date">' + fmtDate(v.published) + '</p></button>';
+    }).join('');
+    $('list-head').hidden = rest.length === 0;
+    $('status').hidden = true;
+  }
+
+  function open(v) {
+    $('modal-player').innerHTML = embed(v.id, true);
+    $('modal-title').textContent = v.title;
+    $('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    $('modal').classList.remove('open');
+    $('modal-player').innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  $('grid').addEventListener('click', function (e) {
+    var c = e.target.closest('.card');
+    if (c) open(videos[+c.dataset.i]);
+  });
+  $('modal-x').addEventListener('click', close);
+  $('modal').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  fetch('videos.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { videos = d.videos || []; render(); })
+    .catch(function () {
+      $('status').innerHTML = '動画の一覧を読み込めませんでした。<br><a href="' + CHANNEL + '" target="_blank" rel="noopener">YouTubeチャンネルで動画を見る →</a>';
+    });
+})();
+</script>
+</body>
+</html>
