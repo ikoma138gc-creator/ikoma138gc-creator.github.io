@@ -645,7 +645,7 @@ function closeLb(){document.getElementById('lb').classList.remove('open');docume
 function stepLb(d){cur=(cur+d+allPhotos.length)%allPhotos.length;document.getElementById('lb-img').src=allPhotos[cur].src;document.getElementById('lb-cap').textContent=allPhotos[cur].cap;}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1);});
 
-function goChap(id){document.getElementById(id).var hh=document.querySelector('body>nav').offsetHeight+document.querySelector('.chapter-nav').offsetHeight;window.scrollTo({top:document.getElementById(id).getBoundingClientRect().top+window.pageYOffset-hh,behavior:'smooth'});}
+function goChap(id){var hh=document.querySelector('body>nav').offsetHeight+document.querySelector('.chapter-nav').offsetHeight;window.scrollTo({top:document.getElementById(id).getBoundingClientRect().top+window.pageYOffset-hh,behavior:'smooth'});}
 
 const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
