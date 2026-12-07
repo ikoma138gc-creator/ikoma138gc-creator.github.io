@@ -288,6 +288,7 @@ footer { background: var(--deep); border-top: 0.5px solid rgba(201,168,76,0.2); 
 @keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
 
 @media (max-width: 768px) {
+  .enshrine-grid{grid-template-columns:1fr !important}
   nav, .hero-inner, .inner, .ft-inner { padding-left: 20px; padding-right: 20px; }
   .hero-inner { padding-left: 44px; }
   .step-item { grid-template-columns: 60px 1fr; gap: 0 20px; }
@@ -362,7 +363,7 @@ footer { background: var(--deep); border-top: 0.5px solid rgba(201,168,76,0.2); 
       <div class="overview-grid">
         <div class="ov-item">
           <div class="ov-label">月次祭（定例参拝）</div>
-          <div class="ov-val">毎月24日<br>午前10時〜</div>
+          <div class="ov-val">毎月24日<br>午前9時半〜</div>
           <div class="ov-sub">服装自由・予約不要<br>所要時間：約60〜90分</div>
         </div>
         <div class="ov-item">
@@ -536,6 +537,35 @@ footer { background: var(--deep); border-top: 0.5px solid rgba(201,168,76,0.2); 
           両手をついて一拝して完了
         </div>
       </div>
+      <p style="margin-top:20px;padding-top:16px;border-top:0.5px solid rgba(139,94,60,0.15);font-size:14px;color:var(--text);line-height:1.9">
+        大教会の神殿には、真ん中に<strong>親神様</strong>、右側に<strong>教祖（おやさま）</strong>、左側に<strong>御霊様</strong>（二社）をお祀りしています。<br>
+        それぞれのお社（おやしろ）に向かって、この参拝を<strong>1回ずつ</strong>行ってください。
+      </p>
+    </div>
+
+    <!-- What is enshrined -->
+    <div style="margin-top:32px" class="reveal">
+      <div style="font-size:12px;color:var(--sub);letter-spacing:0.12em;margin-bottom:16px">神殿にお祀りしているもの</div>
+      <div class="enshrine-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div style="background:white;border:0.5px solid rgba(139,94,60,0.15);border-radius:4px;padding:22px 20px;text-align:center">
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.15em;margin-bottom:6px">左側</div>
+          <div style="font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--text);line-height:1.4">御霊様</div>
+          <div style="font-size:11px;color:var(--sub);letter-spacing:0.1em;margin-bottom:12px">みたまさま</div>
+          <p style="font-size:13px;color:var(--sub);line-height:1.9;text-align:left;margin:0">この教会にゆかりのある、先に出直された（亡くなられた）歴代会長や信者の方々の御霊をお祀りしています。今日の教会の礎を築いてくださった方々に、感謝の気持ちを込めて参拝します。</p>
+        </div>
+        <div style="background:rgba(201,168,76,0.10);border:0.5px solid var(--gold);border-radius:4px;padding:22px 20px;text-align:center">
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.15em;margin-bottom:6px">真ん中</div>
+          <div style="font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--text);line-height:1.4">親神様</div>
+          <div style="font-size:11px;color:var(--sub);letter-spacing:0.1em;margin-bottom:12px">おやがみさま・天理王命</div>
+          <p style="font-size:13px;color:var(--sub);line-height:1.9;text-align:left;margin:0">人間と世界をお創りくださった元の神様です。人間が互いにたすけ合い、明るく勇んで暮らす「陽気ぐらし」の姿を見て、共に楽しみたいと願っておられます。</p>
+        </div>
+        <div style="background:white;border:0.5px solid rgba(139,94,60,0.15);border-radius:4px;padding:22px 20px;text-align:center">
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.15em;margin-bottom:6px">右側</div>
+          <div style="font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--text);line-height:1.4">教祖</div>
+          <div style="font-size:11px;color:var(--sub);letter-spacing:0.1em;margin-bottom:12px">おやさま・中山みき様</div>
+          <p style="font-size:13px;color:var(--sub);line-height:1.9;text-align:left;margin:0">親神様の教えを人々に伝えてくださった方です。今もご存命のまま、私たち一人ひとりを温かくお見守りくださっていると信じられています。</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -631,7 +661,7 @@ footer { background: var(--deep); border-top: 0.5px solid rgba(201,168,76,0.2); 
           <div style="font-size:18px;color:var(--gold);margin-top:2px;flex-shrink:0">📅</div>
           <div>
             <div class="access-info-title">月次祭</div>
-            <div class="access-info-val">毎月24日 午前10時〜<br>（服装自由・予約不要）</div>
+            <div class="access-info-val">毎月24日 午前9時半〜<br>（服装自由・予約不要）</div>
           </div>
         </div>
       </div>
