@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お知らせ | 天理教生駒大教会</title>
+<meta name="description" content="天理教生駒大教会のお知らせ。生駒にぎわい祭り、ボランティア活動、月次祭など、行事と活動のご報告を掲載しています。">
+<link rel="canonical" href="https://ikoma138gc-creator.github.io/ikoma_news.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="天理教 生駒大教会">
+<meta property="og:title" content="お知らせ | 天理教生駒大教会">
+<meta property="og:description" content="天理教生駒大教会のお知らせ。生駒にぎわい祭り、ボランティア活動、月次祭など、行事と活動のご報告を掲載しています。">
+<meta property="og:url" content="https://ikoma138gc-creator.github.io/ikoma_news.html">
+<meta property="og:image" content="https://ikoma138gc-creator.github.io/og-image.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --deep: #0f0f1a;
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --mist: #f5f2ec;
+  --paper: #faf8f3;
+  --text: #2c2c3e;
+  --sub: #6b6b7e;
+  --border: #ddd8cc;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif; background: var(--paper); color: var(--text); overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 16px 48px; background: rgba(15,15,26,0.93); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(201,168,76,0.2); }
+.nav-logo-main { font-family: 'Shippori Mincho', serif; font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.08em; }
+.nav-logo-sub { font-size: 10px; color: var(--gold-light); letter-spacing: 0.15em; }
+.nav-back { font-size: 12px; color: rgba(255,255,255,0.6); text-decoration: none; letter-spacing: 0.1em; transition: color .2s; }
+.nav-back:hover { color: var(--gold-light); }
+
+/* HERO */
+.hero { padding: 140px 0 72px; background: var(--ink); position: relative; overflow: hidden; }
+.hero::before { content: '報'; font-family: 'Shippori Mincho', serif; font-size: 300px; font-weight: 700; color: rgba(255,255,255,0.025); position: absolute; top: 50%; right: 40px; transform: translateY(-50%); pointer-events: none; line-height: 1; }
+.hero-vline { position: absolute; left: 44px; top: 20%; bottom: 20%; width: 0.5px; background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent); opacity: 0.45; }
+.hero-inner { max-width: 1080px; margin: 0 auto; padding: 0 48px 0 100px; position: relative; z-index: 2; }
+.eyebrow { font-size: 11px; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 20px; opacity: 0; animation: fade-up .8s .3s forwards; }
+.hero-title { font-family: 'Shippori Mincho', serif; font-size: clamp(36px,5vw,58px); font-weight: 700; color: #fff; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 20px; opacity: 0; animation: fade-up .9s .5s forwards; }
+.hero-title span { color: var(--gold); }
+.hero-desc { font-size: 15px; color: rgba(255,255,255,0.62); line-height: 2.1; max-width: 520px; opacity: 0; animation: fade-up .9s .7s forwards; }
+
+/* INFO STRIP */
+.info-strip { background: var(--ink); border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+.info-strip-inner { max-width: 1080px; margin: 0 auto; padding: 0 48px; display: flex; }
+.info-pill { display: flex; align-items: center; gap: 12px; padding: 20px 28px; border-right: 0.5px solid rgba(255,255,255,0.06); }
+.info-pill:first-child { padding-left: 0; }
+.info-pill:last-child { border-right: none; }
+.info-pill-icon { font-size: 18px; color: var(--gold); flex-shrink: 0; }
+.info-pill-label { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.12em; margin-bottom: 3px; }
+.info-pill-val { font-size: 13px; color: rgba(255,255,255,0.8); letter-spacing: 0.06em; }
+.info-pill-val a { color: var(--gold); text-decoration: none; }
+
+/* MAIN LAYOUT */
+.main-wrap { max-width: 1080px; margin: 0 auto; padding: 80px 48px; display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: start; }
+
+/* FORM */
+.form-title { font-family: 'Shippori Mincho', serif; font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: 0.05em; margin-bottom: 8px; }
+.form-sub { font-size: 13px; color: var(--sub); line-height: 1.9; margin-bottom: 40px; }
+
+.form-group { margin-bottom: 28px; }
+.form-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); letter-spacing: 0.06em; margin-bottom: 8px; font-weight: 500; }
+.required-badge { font-size: 10px; background: rgba(201,168,76,0.12); color: var(--gold); border: 0.5px solid rgba(201,168,76,0.3); padding: 1px 7px; border-radius: 20px; letter-spacing: 0.08em; }
+.optional-badge { font-size: 10px; background: rgba(0,0,0,0.05); color: var(--sub); padding: 1px 7px; border-radius: 20px; letter-spacing: 0.08em; }
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 0.5px solid var(--border);
+  border-radius: 2px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  color: var(--text);
+  background: white;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  appearance: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: #bbb8b2; font-size: 13px; }
+.form-textarea { min-height: 160px; resize: vertical; line-height: 1.8; }
+
+.form-select-wrap { position: relative; }
+.form-select-wrap::after { content: '›'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 18px; color: var(--sub); pointer-events: none; }
+
+/* Radio group */
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+.radio-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.radio-item input[type="radio"] { display: none; }
+.radio-custom { width: 18px; height: 18px; border-radius: 50%; border: 0.5px solid var(--border); background: white; flex-shrink: 0; position: relative; transition: border-color .2s; }
+.radio-item input[type="radio"]:checked + .radio-custom { border-color: var(--gold); }
+.radio-item input[type="radio"]:checked + .radio-custom::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.radio-label { font-size: 14px; color: var(--text); }
+
+/* Checkbox */
+.check-item { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.check-item input[type="checkbox"] { display: none; }
+.check-custom { width: 18px; height: 18px; min-width: 18px; border-radius: 3px; border: 0.5px solid var(--border); background: white; flex-shrink: 0; position: relative; transition: all .2s; margin-top: 1px; }
+.check-item input[type="checkbox"]:checked + .check-custom { border-color: var(--gold); background: var(--gold); }
+.check-item input[type="checkbox"]:checked + .check-custom::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 11px; color: white; }
+.check-label { font-size: 13px; color: var(--text); line-height: 1.7; }
+.check-label a { color: var(--gold); }
+
+/* Submit */
+.submit-wrap { margin-top: 36px; }
+.btn-submit {
+  width: 100%;
+  padding: 20px;
+  background: var(--ink);
+  color: white;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; right: 100%; bottom: 0;
+  background: var(--gold);
+  transition: left .4s, right .4s;
+}
+.btn-submit:hover::before { left: 0; right: 0; }
+.btn-submit span { position: relative; z-index: 1; }
+.btn-submit:hover { transform: translateY(-1px); }
+.btn-submit:active { transform: translateY(0); }
+
+.form-note { font-size: 12px; color: var(--sub); line-height: 1.8; margin-top: 16px; letter-spacing: 0.04em; }
+
+/* SUCCESS STATE */
+.gform { display:block; width:100%; height:1950px; border:0; margin-bottom:20px; }
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 48px 32px;
+  background: white;
+  border: 0.5px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+}
+.success-msg.show { display: block; }
+.success-icon { font-size: 48px; margin-bottom: 20px; }
+.success-title { font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+.success-body { font-size: 14px; color: var(--sub); line-height: 2; }
+
+/* SIDEBAR */
+.sidebar { position: sticky; top: 100px; }
+
+.side-card {
+  background: var(--ink);
+  border: 0.5px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.side-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); opacity: 0.6; }
+.side-card-title { font-family: 'Shippori Mincho', serif; font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 20px; letter-spacing: 0.06em; }
+.side-info-item { display: flex; gap: 12px; margin-bottom: 16px; }
+.side-info-item:last-child { margin-bottom: 0; }
+.side-info-icon { font-size: 16px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+.side-info-label { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.12em; margin-bottom: 3px; }
+.side-info-val { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+.side-info-val a { color: var(--gold); text-decoration: none; }
+
+.map-wrap { border-radius: 4px; overflow: hidden; height: 200px; }
+.map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+.side-faq { background: var(--mist); border-radius: 4px; padding: 24px 28px; }
+.side-faq-title { font-size: 12px; font-weight: 500; color: var(--ink); letter-spacing: 0.1em; margin-bottom: 16px; }
+.faq-item { border-bottom: 0.5px solid var(--border); padding: 12px 0; }
+.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+.faq-q { font-size: 12px; color: var(--ink); font-weight: 500; margin-bottom: 5px; display: flex; align-items: baseline; gap: 6px; }
+.faq-q::before { content: 'Q'; font-family: 'Shippori Mincho', serif; font-size: 14px; color: var(--gold); flex-shrink: 0; }
+.faq-a { font-size: 12px; color: var(--sub); line-height: 1.7; display: flex; gap: 6px; }
+.faq-a::before { content: 'A'; font-family: 'Shippori Mincho', serif; font-size: 14px; color: var(--sub); flex-shrink: 0; }
+
+/* FOOTER */
+footer { background: var(--deep); border-top: 0.5px solid rgba(201,168,76,0.2); padding: 44px 0 24px; }
+.ft-inner { max-width: 1080px; margin: 0 auto; padding: 0 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.ft-logo { font-family: 'Shippori Mincho', serif; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 0.08em; margin-bottom: 4px; }
+.ft-sub { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; }
+.ft-info { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 2; text-align: right; }
+.ft-info a { color: var(--gold); text-decoration: none; }
+.ft-copy { max-width: 1080px; margin: 20px auto 0; padding: 16px 48px 0; border-top: 0.5px solid rgba(255,255,255,0.08); font-size: 11px; color: rgba(255,255,255,0.22); }
+
+@keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .hero-inner, .main-wrap, .info-strip-inner, .ft-inner { padding-left: 20px; padding-right: 20px; }
+  .hero-inner { padding-left: 44px; }
+  .main-wrap { grid-template-columns: 1fr; gap: 40px; padding: 48px 20px; }
+  .sidebar { position: static; }
+  .info-strip-inner { flex-direction: column; gap: 0; }
+  .info-pill { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.06); padding: 14px 0; }
+  .ft-inner { flex-direction: column; }
+  .ft-info { text-align: left; }
+}
+
+/* NEWS PAGE */
+.news-wrap { max-width: 860px; margin: 0 auto; padding: 80px 48px; }
+.article { scroll-margin-top: 90px; background: #fff; border: 0.5px solid var(--border); border-top: 3px solid var(--gold); padding: 40px; margin-bottom: 40px; }
+.a-meta { font-size: 12px; color: var(--sub); letter-spacing: .1em; margin-bottom: 12px; }
+.a-meta span { background: rgba(201,168,76,.15); color: #86691c; padding: 3px 10px; margin-left: 12px; }
+.article h2 { font-family: 'Shippori Mincho', serif; font-size: 24px; color: var(--ink); line-height: 1.6; margin-bottom: 20px; }
+.article p { font-size: 15px; line-height: 2.1; margin-bottom: 16px; }
+.article img { display: block; width: 100%; height: auto; margin-bottom: 24px; }
+.article dl { display: grid; grid-template-columns: 5em 1fr; gap: 8px 16px; font-size: 14px; line-height: 1.9; border-top: .5px solid var(--border); padding-top: 20px; }
+.article dt { color: var(--sub); }
+.article .cap { font-size: 12px; color: var(--sub); margin: -16px 0 20px; line-height: 1.6; }
+.past h2 { font-family: 'Shippori Mincho', serif; font-size: 20px; color: var(--ink); margin-bottom: 12px; }
+.past li { list-style: none; display: flex; gap: 24px; font-size: 14px; line-height: 1.8; padding: 14px 0; border-bottom: .5px solid var(--border); }
+.past time { color: var(--sub); flex-shrink: 0; }
+@media (max-width: 768px) { .news-wrap { padding: 48px 20px; } .article { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo-main">天理教 生駒大教会</div>
+    <div class="nav-logo-sub">TENRIKYO IKOMA GRAND CHURCH</div>
+  </div>
+  <a href="index.html" class="nav-back">← トップページへ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-vline"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">NEWS / お知らせ</p>
+    <h1 class="hero-title">行事と活動の<br><span>お知らせ</span></h1>
+    <p class="hero-desc">生駒大教会の行事や、地域での活動についてお知らせします。</p>
+  </div>
+</section>
+
+<!-- NEWS -->
+<main class="news-wrap">
+  <article class="article" id="chiba3">
+    <div class="a-meta">2026.12.16<span>支援活動</span></div>
+    <h2>第3回 千葉支援（12月20日）の受付を終了しました</h2>
+    <p>12月20日（日）に、ボランティア活動「第3回 千葉支援」を行います。参加の受付は終了いたしました。</p>
+  </article>
+
+  <article class="article" id="nigiwai">
+    <div class="a-meta">2026.10.24<span>行事</span></div>
+    <h2>「生駒にぎわい祭り」を開催しました</h2>
+    <img src="nigiwai-2026.avif" width="600" height="431" alt="生駒にぎわい祭りのチラシ。大型エアートランポリンの写真">
+    <p class="cap">チラシより</p>
+    <p>10月24日（土）、大教会の境内で「生駒にぎわい祭り」を開催しました。参加者210名、スタッフ110名、総勢320名でにぎわいました。</p>
+    <p>生駒大教会では、毎月「こども食堂」を開いています。その輪をさらに広げたいという思いから、地域の皆さまと一緒に楽しむ秋祭りを企画しました。</p>
+    <p>目玉の大型エアートランポリンをはじめ、模擬店やゲームコーナー、子どもたちの鼓笛隊、若者のバンド演奏などを用意しました。ご来場くださった皆さま、ありがとうございました。</p>
+    <dl>
+      <dt>日時</dt><dd>令和8年10月24日（土）16:00〜19:00</dd>
+      <dt>会場</dt><dd>天理教生駒大教会 境内</dd>
+      <dt>参加人数</dt><dd>総勢320名（参加者210名、スタッフ110名）</dd>
+    </dl>
+  </article>
+
+  <section class="past">
+    <h2>これまでのお知らせ</h2>
+    <ul>
+      <li><time>2025.04.24</time>4月月次祭を執り行いました</li>
+      <li><time>2025.04.10</time>地域清掃ひのきしん活動のご報告</li>
+      <li><time>2025.03.24</time>3月月次祭を執り行いました</li>
+      <li><time>2025.03.01</time>教祖140年祭に向けた活動方針について</li>
+      <li><time>2025.02.24</time>2月月次祭を執り行いました</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="ft-inner">
+    <div>
+      <div class="ft-logo">天理教 生駒大教会</div>
+      <div class="ft-sub">TENRIKYO IKOMA GRAND CHURCH</div>
+    </div>
+    <div class="ft-info">
+      〒630-0251 奈良県生駒市谷田町820番地<br>
+      TEL：<a href="tel:0743736031">0743-73-6031</a><br>
+      近鉄生駒駅 北口より徒歩約7分
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 天理教生駒大教会 All rights reserved.</div>
+</footer>
+
+<script>
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
