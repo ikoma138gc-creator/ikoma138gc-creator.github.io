@@ -146,6 +146,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; a
 .form-note { font-size: 12px; color: var(--sub); line-height: 1.8; margin-top: 16px; letter-spacing: 0.04em; }
 
 /* SUCCESS STATE */
+.gform { display:block; width:100%; height:1950px; border:0; margin-bottom:20px; }
 .success-msg {
   display: none;
   text-align: center;
@@ -279,151 +280,13 @@ footer { background: var(--deep); border-top: 0.5px solid rgba(201,168,76,0.2); 
     <h2 class="form-title">お問い合わせフォーム</h2>
     <p class="form-sub">以下のフォームに必要事項をご入力のうえ、送信してください。<br>通常2〜3営業日以内にご返信いたします。</p>
 
-    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="3eaaaea6-2148-4bbf-9f19-5aa2c8ee8fbe">
-      <input type="hidden" name="subject" value="天理教生駒大教会 お問い合わせ">
-      <input type="hidden" name="redirect" value="https://ikoma138gc-creator.github.io/ikoma_contact.html?success=true">
-
-      <!-- お問い合わせの種類 -->
-      <div class="form-group">
-        <label class="form-label">
-          お問い合わせの種類
-          <span class="required-badge">必須</span>
-        </label>
-        <div class="radio-group">
-          <label class="radio-item">
-            <input type="radio" name="inquiry_type" value="参拝・見学のご相談" required>
-            <span class="radio-custom"></span>
-            <span class="radio-label">参拝・見学のご相談</span>
-          </label>
-          <label class="radio-item">
-            <input type="radio" name="inquiry_type" value="行事・月次祭について">
-            <span class="radio-custom"></span>
-            <span class="radio-label">行事・月次祭について</span>
-          </label>
-          <label class="radio-item">
-            <input type="radio" name="inquiry_type" value="おかえり食堂への参加・ボランティア">
-            <span class="radio-custom"></span>
-            <span class="radio-label">おかえり食堂への参加・ボランティア</span>
-          </label>
-          <label class="radio-item">
-            <input type="radio" name="inquiry_type" value="天理教・信仰についての質問">
-            <span class="radio-custom"></span>
-            <span class="radio-label">天理教・信仰についての質問</span>
-          </label>
-          <label class="radio-item">
-            <input type="radio" name="inquiry_type" value="その他">
-            <span class="radio-custom"></span>
-            <span class="radio-label">その他</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- お名前 -->
-      <div class="form-group">
-        <label class="form-label" for="name">
-          お名前
-          <span class="required-badge">必須</span>
-        </label>
-        <input type="text" id="name" name="name" class="form-input"
-          placeholder="例：山田 太郎" required>
-      </div>
-
-      <!-- ふりがな -->
-      <div class="form-group">
-        <label class="form-label" for="kana">
-          ふりがな
-          <span class="optional-badge">任意</span>
-        </label>
-        <input type="text" id="kana" name="kana" class="form-input"
-          placeholder="例：やまだ たろう">
-      </div>
-
-      <!-- 連絡先（メールまたは電話） -->
-      <div class="form-group">
-        <label class="form-label" for="email">
-          メールアドレス
-          <span class="required-badge">必須</span>
-        </label>
-        <input type="email" id="email" name="email" class="form-input"
-          placeholder="例：example@email.com" required>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="tel">
-          電話番号
-          <span class="optional-badge">任意</span>
-        </label>
-        <input type="tel" id="tel" name="tel" class="form-input"
-          placeholder="例：0743-00-0000">
-      </div>
-
-      <!-- お住まい（任意） -->
-      <div class="form-group">
-        <label class="form-label" for="area">
-          お住まいの地域
-          <span class="optional-badge">任意</span>
-        </label>
-        <div class="form-select-wrap">
-          <select id="area" name="area" class="form-select">
-            <option value="">選択してください</option>
-            <option>生駒市内</option>
-            <option>奈良市・大和郡山市</option>
-            <option>大阪府</option>
-            <option>その他近畿</option>
-            <option>その他</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- メッセージ -->
-      <div class="form-group">
-        <label class="form-label" for="message">
-          お問い合わせ内容
-          <span class="required-badge">必須</span>
-        </label>
-        <textarea id="message" name="message" class="form-textarea"
-          placeholder="ご質問・ご相談の内容をご自由にお書きください。&#10;&#10;例）月次祭の見学について詳しく教えてください。" required></textarea>
-      </div>
-
-      <!-- 個人情報同意 -->
-      <div class="form-group">
-        <label class="check-item">
-          <input type="checkbox" id="privacy" required>
-          <span class="check-custom"></span>
-          <span class="check-label">
-            お送りいただいた個人情報は、お問い合わせへの対応のみに使用し、
-            第三者への提供は一切行いません。
-            <a href="#">個人情報の取り扱いについて</a>に同意します。
-            <span class="required-badge" style="margin-left:6px">必須</span>
-          </span>
-        </label>
-      </div>
-
-      <!-- Submit -->
-      <div class="submit-wrap">
-        <button type="submit" class="btn-submit">
-          <span>送　信　す　る</span>
-        </button>
-        <p class="form-note">
-          ※ 送信後、確認メールをお送りします。届かない場合はお電話にてご連絡ください。<br>
-          ※ お急ぎの方は直接お電話（0743-73-6031）にてご連絡ください。
-        </p>
-      </div>
-
-    </form>
-
-    <!-- SUCCESS MESSAGE -->
-    <div class="success-msg" id="success-msg">
-      <div class="success-icon">🙏</div>
-      <div class="success-title">お問い合わせを受け付けました</div>
-      <p class="success-body">
-        ご連絡いただきありがとうございます。<br>
-        担当者より2〜3営業日以内にご返信いたします。<br><br>
-        お急ぎの場合は、お電話にてお問い合わせください。<br>
-        <strong>0743-73-6031</strong>
-      </p>
-    </div>
+    <!-- GOOGLE FORM -->
+    <iframe class="gform" src="https://docs.google.com/forms/d/e/1FAIpQLScFfQ1u8Co63jCiOeHEQ_8fGf87jfIvZxoGemGCOVXRum-RhQ/viewform?embedded=true&amp;hl=ja" title="お問い合わせフォーム" onload="this.n=(this.n||0)+1;if(this.n>1){this.style.height='360px';document.querySelector('.form-title').scrollIntoView({block:'center'})}">読み込んでいます…</iframe>
+    <p class="form-note">
+      ※ フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLScFfQ1u8Co63jCiOeHEQ_8fGf87jfIvZxoGemGCOVXRum-RhQ/viewform?hl=ja" target="_blank" rel="noopener">こちらから開いてください</a>。<br>
+      ※ 送信後、ご入力のメールアドレスに受付確認のメールを自動でお送りします。届かない場合は、迷惑メールをご確認のうえ、お電話にてご連絡ください。<br>
+      ※ お急ぎの方は直接お電話（0743-73-6031）にてご連絡ください。
+    </p>
   </div>
 
   <!-- SIDEBAR -->
@@ -512,12 +375,6 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-
-// Auto kana input hint
-document.getElementById('name').addEventListener('input', function() {
-  // Optional: auto suggest kana
-});
 </script>
 </body>
 </html>
